@@ -1,0 +1,225 @@
+.cameo { position: relative; display: block; width: max-content; margin: 0 0 0 auto; }
+.wakeButton {
+  width: 80px;
+  height: 44px;
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.actor { position: absolute; left: 12px; bottom: 0; width: 48px; height: 48px; }
+.sprite {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: url('/weaverbird-poses.png') 0 0 / 336px 48px no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Broad rests let the little changes in the silhouette read at 1× scale. */
+.nap { --nap-time: 7s; }
+.nap .actor { animation: nod var(--nap-time) steps(1, end) infinite; }
+.nap .sprite { background-position-x: -48px; animation: openEye var(--nap-time) steps(1, end) infinite; }
+.snore { position: absolute; left: 56px; bottom: 24px; color: var(--accent); }
+.snore span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  font: 700 .61rem/1 var(--mono);
+  animation: drift var(--nap-time) steps(1, end) infinite;
+}
+.snore span:nth-child(2) { font-size: .66rem; animation-delay: .35s; }
+.snore span:nth-child(3) { font-size: .72rem; animation-delay: .7s; }
+.startle {
+  position: absolute;
+  left: 55px;
+  bottom: 38px;
+  width: 2px;
+  height: 6px;
+  background: #9b6940;
+  color: #9b6940;
+  opacity: 0;
+  animation: startle var(--nap-time) steps(1, end) infinite;
+}
+.startle::before, .startle::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: currentColor;
+}
+.startle::before { top: 7px; }
+.startle::after { left: 6px; top: 2px; box-shadow: 2px -2px currentColor; }
+
+@keyframes nod {
+  0%, 18%, 42%, 86% { transform: translateY(1px); }
+  10%, 30%, 54%, 79% { transform: translateY(0); }
+  62% { transform: translateY(-4px); }
+  65% { transform: translateY(-1px); }
+  68%, 90% { transform: translateY(0); }
+  94% { transform: translateY(2px); }
+}
+@keyframes openEye {
+  0%, 59%, 80%, 92% { background-position-x: -48px; }
+  62%, 73%, 85% { background-position-x: 0; }
+}
+@keyframes drift {
+  0%, 5%, 34%, 100% { opacity: 0; transform: translate(0,0); }
+  8% { opacity: .8; transform: translate(1px, 0); }
+  13% { opacity: .85; transform: translate(4px, -3px); }
+  18% { opacity: .8; transform: translate(7px, -6px); }
+  23% { opacity: .65; transform: translate(10px, -10px); }
+  29% { opacity: .35; transform: translate(13px, -13px); }
+}
+@keyframes startle {
+  0%, 61%, 71%, 100% { opacity: 0; }
+  62% { opacity: 1; transform: translateY(-3px); }
+  66% { opacity: 1; transform: translateY(0); }
+}
+.awakeEye { position: absolute; inset: 0; visibility: hidden; }
+.nap .awakeEye { animation: none; background-position-x: 0; }
+.nap[data-awake='true'] :is(.snore, .startle:not(.tapStartle)) { visibility: hidden; }
+.nap[data-awake='true'] .awakeEye { visibility: visible; }
+.nap .tapStartle { animation: none; }
+.nap[data-awake='true'] .tapStartle { animation: tapped .85s ease-out both; }
+.nap[data-awake='true'] .actor { translate: 0 -2px; }
+
+@keyframes tapped {
+  0% { opacity: 1; transform: translateY(1px); }
+  20%, 62% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.workbench {
+  --work-time: 3.2s;
+  width: 128px;
+  height: 54px;
+  pointer-events: none;
+}
+.workbench .actor { left: 13px; }
+.workbench .sprite {
+  animation: typeAtBench var(--work-time) step-end infinite;
+}
+.bench {
+  position: absolute;
+  left: 49px;
+  top: 43px;
+  width: 71px;
+  height: 3px;
+  background: #886d4b;
+  box-shadow: 0 1px #675139;
+}
+.bench::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 2px;
+  height: 5px;
+  background: #886d4b;
+  box-shadow: 61px 0 #886d4b;
+}
+.monitor {
+  position: absolute;
+  left: 82px;
+  top: 15px;
+  width: 32px;
+  height: 22px;
+  border: 2px solid #554d3d;
+  background: #b4a386;
+}
+.monitor::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 12px;
+  width: 4px;
+  height: 6px;
+  background: #554d3d;
+}
+.screen {
+  position: absolute;
+  inset: 2px 3px 3px 2px;
+  background: #263c36;
+}
+.screen::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: 1px;
+  height: 1px;
+  background: #a7bd90;
+  box-shadow: 1px 1px #a7bd90, 2px 2px #a7bd90, 1px 3px #a7bd90, 0 4px #a7bd90;
+}
+.cursor {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 3px;
+  height: 1px;
+  color: #cad8a2;
+  background: currentColor;
+  animation: terminalCursor var(--work-time) step-end infinite;
+}
+.keyboard {
+  position: absolute;
+  top: 40px;
+  left: 55px;
+  width: 23px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #b29f7c 0 2px, #625743 2px 3px);
+}
+.keyboard span {
+  position: absolute;
+  left: 5px;
+  width: 2px;
+  height: 2px;
+  background: #f0ca71;
+  opacity: 0;
+  animation: keyLight var(--work-time) step-end infinite;
+}
+
+/* Each downstroke shares its timing with the key and the terminal response. */
+@keyframes typeAtBench {
+  0%, 19%, 32%, 55%, 67%, 82%, 100% { background-position-x: 0; }
+  13%, 26%, 49%, 61% { background-position-x: -288px; }
+  78% { background-position-x: -48px; }
+}
+@keyframes keyLight {
+  0%, 19%, 32%, 55%, 67%, 100% { opacity: 0; }
+  13%, 26%, 49%, 61% { opacity: 1; }
+}
+@keyframes terminalCursor {
+  0%, 100% { transform: none; box-shadow: none; opacity: 1; }
+  13% { transform: translateX(3px); box-shadow: -3px 0 #829e78; }
+  26% { transform: translateX(6px); box-shadow: -3px 0 #829e78, -6px 0 #829e78; }
+  49% { transform: translateX(9px); box-shadow: -3px 0 #829e78, -6px 0 #829e78, -9px 0 #829e78; }
+  61% { transform: translate(0, 3px); box-shadow: 0 -3px #829e78, 3px -3px #829e78, 6px -3px #829e78, 9px -3px #829e78; }
+  87% { transform: none; box-shadow: none; opacity: .4; }
+  90% { transform: none; box-shadow: none; opacity: 1; }
+}
+
+.peek { display: block; width: 48px; height: 31px; overflow: hidden; flex: none; }
+.peek .sprite { transform: translateY(32px); }
+.peek[data-seen='true'] .sprite { animation: peek 1.15s steps(1, end) both; }
+@keyframes peek {
+  0% { transform: translateY(32px); }
+  15% { transform: translateY(14px); }
+  30% { transform: translateY(3px); }
+  44%, 67% { transform: translateY(-3px); background-position-x: 0; }
+  73% { transform: translateY(0); background-position-x: -48px; }
+  84%, 100% { transform: translateY(0); background-position-x: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cameo :is(.actor, .sprite, .snore span, .startle, .cursor, .keyboard span),
+  .peek[data-seen='true'] .sprite { animation: none !important; }
+  .peek[data-seen='true'] .sprite { transform: translateY(0); }
+  .nap[data-awake='true'] .actor { translate: none; }
+  .nap[data-awake='true'] .tapStartle { opacity: 1; }
+}

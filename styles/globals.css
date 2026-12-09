@@ -1,94 +1,101 @@
-/* Always dark mode */
-html {
-  color-scheme: dark;
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-html,
+:root {
+  color-scheme: light;
+  --paper: #f7f4ed;
+  --ink: #222522;
+  --muted: #595d53;
+  --accent: #2f6258;
+  --line: #d8d8ca;
+  --display: Georgia, 'Times New Roman', serif;
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
 body {
-  padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, 
-    'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  background: #000000;
-  color: #e5e7eb;
-  /* Enhanced mobile support */
-  -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
-  touch-action: manipulation;
-  /* Disable all scrolling */
-  overflow: hidden;
-  height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
 }
 
-a {
-  color: inherit;
+a { color: var(--accent); text-underline-offset: .19em; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+::selection { background: #d9e6d7; }
+
+.site-shell {
+  width: min(100% - 48px, 864px);
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-mark {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 .95rem/1.2 var(--sans);
   text-decoration: none;
 }
 
-* {
-  box-sizing: border-box;
+.site-mark:hover { color: var(--accent); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.65rem, 4vw, 2rem); }
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: .9rem;
+  color: var(--muted);
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-}
-
-/* Mobile-first responsive typography */
-@media (max-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-  
-  body {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-}
+.site-header nav a:hover,
+.site-header nav a[aria-current] { color: var(--accent); text-decoration: underline; }
 
 @media (max-width: 480px) {
-  html {
-    font-size: 15px;
-  }
+  .site-shell { width: calc(100% - 36px); }
+  .site-header { min-height: 64px; }
 }
 
-/* Improve tap targets and touch interactions */
-@media (max-width: 768px) {
-  * {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-  
-  /* Only apply button-like styling to actual buttons and specific interactive elements */
-  button, 
-  [role="button"],
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  /* Keep regular links as normal text links */
-  a {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-  
-  /* Prevent zoom on input focus on iOS */
-  input[type="text"], 
-  input[type="email"], 
-  input[type="tel"], 
-  textarea {
-    font-size: 16px;
-  }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: .55rem 0 1.7rem;
+  color: var(--muted);
+  font-size: .875rem;
 }
 
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .site-header { min-height: 54px; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

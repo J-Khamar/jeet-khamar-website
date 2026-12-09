@@ -1,5 +1,8 @@
-import Head from 'next/head';
+import BirdCameo from '@/components/BirdCameo';
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import Head from 'next/head';
 import styles from '../../styles/Page.module.css';
 
 export default function TwoYearsOfLearning() {
@@ -11,30 +14,20 @@ export default function TwoYearsOfLearning() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.homeLink}>
-            <h1 className={styles.title}>Jeet Khamar</h1>
-          </Link>
-          <div className={styles.headerRight}>
-            <nav className={styles.nav}>
-              <Link href="/thoughts" className={`${styles.navLink} ${styles.active}`}>Thoughts</Link>
-              <Link href="/engineering" className={styles.navLink}>Engineering</Link>
-            </nav>
-          </div>
-        </header>
+      <div className="site-shell">
+        <SiteHeader />
 
         <main className={styles.main}>
           <article>
-            <h2 className={styles.pageTitle}>Two Years of Learning in Two Minutes</h2>
-            <p className={styles.date}>March 8, 2026 • 6 min read</p>
+            <h1 className={styles.pageTitle}>Two Years of Learning in Two Minutes</h1>
+            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · March 8, 2026 • 6 min read</p>
             
             <div className={styles.articleContent}>
               <p>
                 I have been out in the real world for about two years now. These are some things I have learned. None of them are revolutionary. Most of them I had to learn the hard way, which I suppose is the only way to actually learn anything.
               </p>
 
-              <h3 className={styles.sectionTitle}>Make it real</h3>
+              <h2 className={styles.sectionTitle}>Make it real</h2>
 
               <p>
                 I used to believe that the quality of your thinking determined the quality of your life. That the people who did well were the ones who planned better, analyzed deeper, saw further ahead. So I spent a lot of time thinking. Preparing. Mapping things out. And it felt productive. It looked responsible. The problem was that none of it was real. I was making plans in a space where nothing could go wrong because nothing was being tested against anything.
@@ -48,7 +41,7 @@ export default function TwoYearsOfLearning() {
                 I think the hardest part of this, at least for me, is that intelligence actively works against you here. If you're smart, you can build very convincing reasons for not starting. The timing isn't right. The action is too small. You need to think it through a little more. And it all sounds reasonable. It sounds like wisdom, even. But it isn't. I've spent enough time doing this to know that it's just being scared of putting something out there that might not be good enough.
               </p>
 
-              <h3 className={styles.sectionTitle}>One thing, then another</h3>
+              <h2 className={styles.sectionTitle}>One thing, then another</h2>
 
               <p>
                 You can't do everything. I found this thought paralysing for a long time. But you can do one thing. And then one more. And then one more after that.
@@ -62,7 +55,7 @@ export default function TwoYearsOfLearning() {
                 Part of this — the part that took me longer to get — is that you have to let each one go. If you keep replaying a bad attempt, you won't make the next one. If you hold onto a good result, you'll be too hesitant to risk it. I tend to do both. The people I've watched who are genuinely good at what they do aren't the ones who never get it wrong. They just drop things fast and move on. Good results, bad results, doesn't matter. They give everything to whatever is next. I think that's what makes the compounding actually work. You can't do one thing, then another, then another, if you're still stuck on the first one.
               </p>
 
-              <h3 className={styles.sectionTitle}>Slow down, then go</h3>
+              <h2 className={styles.sectionTitle}>Slow down, then go</h2>
 
               <p>
                 There is no shortcut around putting in the time. The people I used to think were naturally talented just had more hours behind them that I couldn't see.
@@ -76,7 +69,7 @@ export default function TwoYearsOfLearning() {
                 I don't want balance in the way people usually mean it. I don't want to do less. I want to go hard at whatever I'm doing, and then genuinely stop. Not half-present, not mentally still solving something while pretending to be off. Actually gone. This is harder than the working part, honestly. It requires trusting that things will be okay without you for a while, and sometimes they aren't. But I don't think the kind of intensity that good work asks of you is something you can sustain unless you can also fully walk away from it.
               </p>
 
-              <h3 className={styles.sectionTitle}>The in-between</h3>
+              <h2 className={styles.sectionTitle}>The in-between</h2>
 
               <p>
                 Every few months I need a day that goes nowhere. Not a rest day, not a fun day. A day that produces nothing. No output. No socializing. No forward motion. Just sitting with myself and checking whether I'm still pointed in a direction I actually want to go.
@@ -94,7 +87,7 @@ export default function TwoYearsOfLearning() {
                 I still think it's worth it. The alternative is finding out too late that you've been heading somewhere you never meant to go.
               </p>
 
-              <h3 className={styles.sectionTitle}>Stay open</h3>
+              <h2 className={styles.sectionTitle}>Stay open</h2>
 
               <p>
                 I used to think conviction meant not changing your mind. That being firm was the same as being principled. What I actually found is that the most expensive mistakes I've made came from holding onto ideas I no longer believed in, just because I'd been loud about them. There's a kind of pride that makes you defend a position past the point where you know it's wrong, because somehow admitting that feels worse than just quietly being wrong. If I'm being honest with myself, I've done this more than I'd like.
@@ -104,7 +97,7 @@ export default function TwoYearsOfLearning() {
                 Seeking the truth is uncomfortable. It means being willing to feel stupid sometimes. To ask the question that might reveal you understand less than you thought. To sit with someone who disagrees with you and genuinely consider that they might be right. I've gotten better at it, but it doesn't come naturally. The instinct is to defend. I'm trying to get better at noticing that instinct and not following it.
               </p>
 
-              <h3 className={styles.sectionTitle}>Follow curiosity</h3>
+              <h2 className={styles.sectionTitle}>Follow curiosity</h2>
 
               <p>
                 Something I've noticed over the past two years is that I keep coming back to whatever genuinely interests me. Not what seems safe, not what has the clearest path. Just whatever I'm curious about. Every meaningful thing I've worked on started that way — not from a plan, but from a pull toward something I wanted to understand better.
@@ -118,8 +111,13 @@ export default function TwoYearsOfLearning() {
                 Curiosity also tells you when something is done. When you're staying with something out of obligation or comfort rather than real interest, that's worth paying attention to. The same pull that got you into it will go quiet when it's time to move on, if you're honest with yourself about it.
               </p>
             </div>
+            <footer className={styles.articleEnd}>
+              <Link href="/thoughts">← Back to Thoughts</Link>
+              <BirdCameo scene="article" />
+            </footer>
           </article>
         </main>
+        <SiteFooter />
       </div>
     </>
   );

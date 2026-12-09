@@ -1,5 +1,8 @@
-import Head from 'next/head';
+import BirdCameo from '@/components/BirdCameo';
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import Head from 'next/head';
 import styles from '../../styles/Page.module.css';
 
 export default function WritingCodeIsTheEasiestThing() {
@@ -11,23 +14,13 @@ export default function WritingCodeIsTheEasiestThing() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.homeLink}>
-            <h1 className={styles.title}>Jeet Khamar</h1>
-          </Link>
-          <div className={styles.headerRight}>
-            <nav className={styles.nav}>
-              <Link href="/thoughts" className={`${styles.navLink} ${styles.active}`}>Thoughts</Link>
-              <Link href="/engineering" className={styles.navLink}>Engineering</Link>
-            </nav>
-          </div>
-        </header>
+      <div className="site-shell">
+        <SiteHeader />
 
         <main className={styles.main}>
           <article>
-            <h2 className={styles.pageTitle}>Writing Code Is the Easiest Thing an Agent Can Do</h2>
-            <p className={styles.date}>May 4, 2026 • 8 min read</p>
+            <h1 className={styles.pageTitle}>Writing Code Is the Easiest Thing an Agent Can Do</h1>
+            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · May 4, 2026 • 8 min read</p>
             
             <div className={styles.articleContent}>
               <p>
@@ -42,7 +35,7 @@ export default function WritingCodeIsTheEasiestThing() {
                 For sixty years, code was the bottleneck. The person who understood the problem couldn&apos;t express it directly to a machine - they had to go through a programmer, and context always leaked in the handoff. Now that translation layer is the part agents handle best, and the bottleneck has moved to the other side entirely.
               </p>
 
-              <h3 className={styles.sectionTitle}>Code has a compiler. Nothing else does.</h3>
+              <h2 className={styles.sectionTitle}>Code has a compiler. Nothing else does.</h2>
 
               <p>
                 The reason agents are so good at code isn&apos;t that code is simple. Anyone who&apos;s debugged a distributed system knows it isn&apos;t. It&apos;s that code gives you something almost no other kind of professional work does: a way to check whether you got it right, instantly, without asking a human. You write code, you run it, and the compiler tells you if it&apos;s wrong. The test suite tells you if the logic is broken. The linter tells you if you&apos;ve drifted from convention. The agent gets unambiguous, binary feedback in seconds, and it can use that feedback to iterate toward a correct solution without anyone in the loop. That&apos;s the property that makes everything else possible.
@@ -64,7 +57,7 @@ export default function WritingCodeIsTheEasiestThing() {
                 The numbers bear this out. Real-world coding tasks went from a 4% agent solve rate in 2023 to roughly 50-75% by 2025, and most of that gain came from better scaffolding around the models rather than the models themselves getting dramatically smarter. The domain just happened to have every property agents need to work autonomously.
               </p>
 
-              <h3 className={styles.sectionTitle}>The abstraction that was always missing</h3>
+              <h2 className={styles.sectionTitle}>The abstraction that was always missing</h2>
 
               <p>
                 Here&apos;s what I think is actually interesting about this, and it&apos;s not the thing most people focus on. The conversation about what this means for programmers has been done to death. What I find more interesting is what it means for everyone who <em>isn&apos;t</em> a programmer but always had the knowledge that actually mattered.
@@ -86,7 +79,7 @@ export default function WritingCodeIsTheEasiestThing() {
                 This isn&apos;t no-code. I&apos;ve used no-code tools, and the problem with them is that they constrain you to whatever the platform builder anticipated. What&apos;s happening here is different - the agent is flexible in the way a human programmer is, but it&apos;s faster and it doesn&apos;t get tired. You describe the behaviour you want, the constraints it should respect, the outcomes you expect, and the agent figures out how to make it happen. <strong>The scarce input is no longer &quot;someone who can code&quot; - it&apos;s &quot;someone who deeply understands the problem.&quot;</strong> That was always the more valuable thing. It just didn&apos;t used to be sufficient on its own.
               </p>
 
-              <h3 className={styles.sectionTitle}>The gap is real, but it&apos;s closing fast</h3>
+              <h2 className={styles.sectionTitle}>The gap is real, but it&apos;s closing fast</h2>
 
               <p>
                 If code is the easy part for agents because it has compilers and tests and instant feedback, the obvious question is: what about everything else? And the honest answer is that there&apos;s still a real gap.
@@ -112,8 +105,13 @@ export default function WritingCodeIsTheEasiestThing() {
                 In my experience, the people making the most progress on this don&apos;t work at AI labs. They work in healthcare, finance, legal tech, logistics, and manufacturing, because they&apos;re the ones who understand what &quot;correct&quot; means in their specific domain. Which is the whole point of this post: domain expertise is becoming the primary input for agents everywhere, not just in software. The people who always had the knowledge but never had the right abstraction layer are the ones this moment is really for. Code was the middleman, and the middleman&apos;s job turned out to be the easiest thing an agent can do.
               </p>
             </div>
+            <footer className={styles.articleEnd}>
+              <Link href="/thoughts">← Back to Thoughts</Link>
+              <BirdCameo scene="article" />
+            </footer>
           </article>
         </main>
+        <SiteFooter />
       </div>
     </>
   );

@@ -1,5 +1,8 @@
-import Head from 'next/head';
+import BirdCameo from '@/components/BirdCameo';
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import Head from 'next/head';
 import styles from '../../styles/Page.module.css';
 
 export default function WhatComesAfterCode() {
@@ -11,23 +14,13 @@ export default function WhatComesAfterCode() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.homeLink}>
-            <h1 className={styles.title}>Jeet Khamar</h1>
-          </Link>
-          <div className={styles.headerRight}>
-            <nav className={styles.nav}>
-              <Link href="/thoughts" className={`${styles.navLink} ${styles.active}`}>Thoughts</Link>
-              <Link href="/engineering" className={styles.navLink}>Engineering</Link>
-            </nav>
-          </div>
-        </header>
+      <div className="site-shell">
+        <SiteHeader />
 
         <main className={styles.main}>
           <article>
-            <h2 className={styles.pageTitle}>What Comes After Code</h2>
-            <p className={styles.date}>September 27, 2025 • 4 min read</p>
+            <h1 className={styles.pageTitle}>What Comes After Code</h1>
+            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · September 27, 2025 • 4 min read</p>
             
             <div className={styles.articleContent}>
               <p>
@@ -66,8 +59,13 @@ export default function WhatComesAfterCode() {
                 That's it. That's the entire specification. That's <a href="https://www.rocket.new/" target="_blank" rel="noopener noreferrer" className={styles.link}>the future</a> of software.
               </p>
             </div>
+            <footer className={styles.articleEnd}>
+              <Link href="/thoughts">← Back to Thoughts</Link>
+              <BirdCameo scene="article" />
+            </footer>
           </article>
         </main>
+        <SiteFooter />
       </div>
     </>
   );

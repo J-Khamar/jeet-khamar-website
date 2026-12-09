@@ -1,5 +1,8 @@
-import Head from 'next/head';
+import BirdCameo from '@/components/BirdCameo';
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import Head from 'next/head';
 import styles from '../../styles/Page.module.css';
 
 export default function StayingUnstuck() {
@@ -11,23 +14,13 @@ export default function StayingUnstuck() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.homeLink}>
-            <h1 className={styles.title}>Jeet Khamar</h1>
-          </Link>
-          <div className={styles.headerRight}>
-            <nav className={styles.nav}>
-              <Link href="/thoughts" className={styles.navLink}>Thoughts</Link>
-              <Link href="/engineering" className={`${styles.navLink} ${styles.active}`}>Engineering</Link>
-            </nav>
-          </div>
-        </header>
+      <div className="site-shell">
+        <SiteHeader />
 
         <main className={styles.main}>
           <article>
-            <h2 className={styles.pageTitle}>Staying Unstuck at a Startup</h2>
-            <p className={styles.date}>March 14, 2026 • 8 min read</p>
+            <h1 className={styles.pageTitle}>Staying Unstuck at a Startup</h1>
+            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · March 14, 2026 • 8 min read</p>
             
             <div className={styles.articleContent}>
               <p>
@@ -42,7 +35,7 @@ export default function StayingUnstuck() {
                 This post is about how I've tried to become that kind of engineer. It's partly about habits, partly about how I think through fear, and partly about how AI tools have changed what "stuck" even means.
               </p>
 
-              <h3 className={styles.sectionTitle}>Startup walls are different from big-company walls</h3>
+              <h2 className={styles.sectionTitle}>Startup walls are different from big-company walls</h2>
 
               <p>
                 In a large company, what stops you is usually <em>people</em>. A review queue. An approval chain. Some platform team that owns the thing you need changed. The way you get past those obstacles is social: knowing the right person, having your manager lean on their manager, working around the bottleneck entirely.
@@ -52,7 +45,7 @@ export default function StayingUnstuck() {
                 At a startup, what stops you is usually <em>your own knowledge</em>. There is no platform team. You are the platform team, the data team, and half the frontend team. A couple of months ago, one of our streaming endpoints just stopped streaming. No errors, no timeouts - the response would arrive all at once instead of token by token. I spent hours looking at the handler, the connection logic, the model configuration. The problem turned out to be the compression middleware. Gzip was buffering the entire response before sending it. A thirteen-line fix. <strong>The obstacle is almost always a gap in what you know, not a person standing in your way.</strong> In a big company, you'd go find the expert. At a startup, you have to <em>become</em> the expert, at least enough to get past the problem.
               </p>
 
-              <h3 className={styles.sectionTitle}>Most of the time you're stuck, you're actually just afraid</h3>
+              <h2 className={styles.sectionTitle}>Most of the time you're stuck, you're actually just afraid</h2>
 
               <p>
                 Here's the uncomfortable part. When I look back at the times I've been stuck - truly stuck, not just waiting on a deploy - the technical problem was almost never the real issue. <strong>The real issue was that I was avoiding the part that scared me.</strong>
@@ -70,7 +63,7 @@ export default function StayingUnstuck() {
                 I think this is the part of being a good engineer that gets talked about the least. It's not about knowing more, or being faster, or having better tools. It's about your willingness to sit in confusion without panicking.
               </p>
 
-              <h3 className={styles.sectionTitle}>You don't need to be an expert. You need to be oriented.</h3>
+              <h2 className={styles.sectionTitle}>You don't need to be an expert. You need to be oriented.</h2>
 
               <p>
                 One thing that's helped me enormously is deliberately building rough, working knowledge of every piece of technology in our stack. Not expertise. Just enough to have a sense of how the thing works and where to look when it breaks.
@@ -84,7 +77,7 @@ export default function StayingUnstuck() {
                 <strong>You don't need deep expertise to stay unstuck. You need orientation - a rough map that tells you which direction to walk.</strong> I try to build these maps intentionally. When I encounter something new, I spend an hour or two reading enough to explain it to a colleague. Sometimes I write it up. The goal is never mastery. The goal is to not be <em>completely</em> lost when something goes sideways.
               </p>
 
-              <h3 className={styles.sectionTitle}>AI agents are the best research partner I've ever had</h3>
+              <h2 className={styles.sectionTitle}>AI agents are the best research partner I've ever had</h2>
 
               <p>
                 This is the part that feels genuinely new to me - the part that wouldn't have been possible even two years ago. When I get stuck on something outside my area of knowledge, the first thing I do now is throw an AI agent at it. Not to write my code - to <em>investigate</em>. I point it at an unfamiliar codebase, or a provider's SDK, or a wall of logs, and ask it a specific question. It comes back with something useful about a third of the time. That's an incredible hit rate when the alternative is spending hours reading source code I've never seen before, or firing off a support ticket and waiting a day.
@@ -94,7 +87,7 @@ export default function StayingUnstuck() {
                 <strong>I treat AI agents like a colleague who's read everything but built nothing.</strong> They can scan an entire codebase in seconds and surface things I'd never have found by searching manually. But they also get things wrong constantly - confidently, convincingly wrong. So I never take the answer at face value. I use it as a starting point, then verify. Even when the agent is wrong, it usually narrows the search. It turns "I have no idea what's happening" into "I have two or three theories to test". That's the difference between being stuck and being in motion.
               </p>
 
-              <h3 className={styles.sectionTitle}>Always have a second thing going</h3>
+              <h2 className={styles.sectionTitle}>Always have a second thing going</h2>
 
               <p>
                 Whenever I can, I keep two workstreams active. One is the main thing - whatever has a deadline or a customer waiting. The other is something lower-stakes that I can pick up and put down without consequence. When the main thing stalls, I switch to the second thing.
@@ -104,7 +97,7 @@ export default function StayingUnstuck() {
                 The important part is that the second thing is genuinely <em>lower-stakes</em>. I've made the mistake of running two urgent things in parallel, and it's awful. One of them is always frozen, and your founder can see it. <strong>The second workstream should be something you can drop the instant the main one unblocks.</strong> If you'd feel guilty dropping it, it's too important to be your backup task.
               </p>
 
-              <h3 className={styles.sectionTitle}>Do the uncertain work first</h3>
+              <h2 className={styles.sectionTitle}>Do the uncertain work first</h2>
 
               <p>
                 When I start a new project - especially an agent pipeline - I now always begin with whatever part I'm least confident about. Usually that's the integration boundary: the place where my system talks to an external service or processes an unfamiliar data format.
@@ -114,7 +107,7 @@ export default function StayingUnstuck() {
                 I used to do the opposite. I'd start with the parts I knew how to build, get some momentum, and leave the uncertain parts for later. This feels good in the short term. You're writing code, making progress, feeling productive. But it's a bad strategy, because you discover the hard problems <em>after</em> you've already committed to an architecture that might not accommodate them. Miserable on day two is much better than miserable on day twelve.
               </p>
 
-              <h3 className={styles.sectionTitle}>Ask before you're drowning</h3>
+              <h2 className={styles.sectionTitle}>Ask before you're drowning</h2>
 
               <p>
                 For the first year of my career, I'd wait until I was completely stuck before asking anyone for help. I thought asking too early would make me look like I couldn't handle the work. I was wrong. <strong>Asking early, with specifics about what you've already tried, makes you look sharp, not helpless.</strong>
@@ -124,7 +117,7 @@ export default function StayingUnstuck() {
                 "I'm stuck" is a bad message. "I've confirmed X, ruled out Y, and I think it might be Z but I can't find docs on it" is a useful message. Even if your CTO can't solve it directly, they might know something you don't. The trick is that your request for help should demonstrate that you've already done work. People - especially busy people at startups - are happy to give you the last 20% of the answer when you've clearly done the first 80% yourself.
               </p>
 
-              <h3 className={styles.sectionTitle}>Final thoughts</h3>
+              <h2 className={styles.sectionTitle}>Final thoughts</h2>
 
               <p>
                 None of this is about being brilliant. I'm not. I've been doing this for two years and I still get stuck regularly. The difference between now and when I started is that I stay stuck for less time. I'm quicker to recognise when fear is disguising itself as confusion. I'm better at knowing just enough about adjacent systems to form a theory. And I have an AI agent open in another window that can scan ten thousand lines of unfamiliar code before I've finished reading the README.
@@ -134,8 +127,13 @@ export default function StayingUnstuck() {
                 Being unstoppable at a startup isn't about never hitting a wall. It's about what you do in the thirty seconds after you hit it. If you panic, you'll burn hours. If you freeze, you'll burn days. If you take a breath, figure out which part of the problem scares you most, and go poke at it - even without a plan - you'll be surprised how often the wall turns out to be thinner than it looked.
               </p>
             </div>
+            <footer className={styles.articleEnd}>
+              <Link href="/engineering">← Back to Engineering</Link>
+              <BirdCameo scene="article" />
+            </footer>
           </article>
         </main>
+        <SiteFooter />
       </div>
     </>
   );

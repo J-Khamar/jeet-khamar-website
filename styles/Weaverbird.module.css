@@ -1,0 +1,134 @@
+.figure { margin: 0; width: min(100%, 218px); align-self: center; justify-self: center; }
+
+.habitat {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 42%, #e6ecdf, transparent 72%);
+}
+.scene { display: block; position: relative; width: 176px; height: 124px; }
+.bird, .bird::before, .traveller {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+}
+.bird::before, .traveller {
+  background: url('/weaverbird-poses.png') 0 0 / 672px 96px no-repeat;
+  image-rendering: pixelated;
+}
+.bird { left: 25px; top: 0; }
+.bird::before {
+  content: '';
+  inset: 0;
+  animation: perchIdle 8s step-end infinite;
+}
+.perch {
+  position: absolute;
+  top: 90px;
+  left: 34px;
+  width: 122px;
+  height: 6px;
+  background: #856947;
+  box-shadow: inset 0 2px #ad8c5e;
+  clip-path: polygon(0 0, 48% 0, 48% 33%, 98% 33%, 98% 66%, 100% 66%, 100% 100%, 3% 100%, 3% 66%, 0 66%);
+}
+.nest {
+  position: absolute;
+  top: 93px;
+  left: 113px;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(ellipse at 75% 73%, #544633 0 15%, transparent 18%),
+    repeating-linear-gradient(25deg, #92744d 0 2px, #b59864 2px 4px, #ab8a57 4px 6px);
+  transform-origin: 43% top;
+  clip-path: polygon(34% 0, 60% 0, 60% 16%, 78% 16%, 78% 28%, 91% 28%, 91% 43%, 100% 43%, 100% 78%, 89% 78%, 89% 91%, 63% 91%, 63% 100%, 25% 100%, 25% 91%, 12% 91%, 12% 76%, 0 76%, 0 44%, 12% 44%, 12% 28%, 25% 28%, 25% 13%, 34% 13%);
+}
+.nest span { position: absolute; inset: 0; }
+.nest[data-filled='1'] span,
+.nest[data-filled='2'] span,
+.nest[data-filled='3'] span {
+  background: linear-gradient(22deg, transparent 23%, #cfab72 24% 29%, transparent 30%) 0 0 / 100% 100%;
+}
+.nest[data-filled='2'] span,
+.nest[data-filled='3'] span { border-bottom: 4px solid #b88b53; }
+.nest[data-filled='3'] { box-shadow: inset 4px -1px #a4794e; }
+
+.action {
+  min-height: 32px;
+  border: 0;
+  padding: 0 .25rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: .79rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+.action[aria-disabled='true'] { cursor: default; }
+.caption { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .15rem .62rem; }
+
+.stage { position: fixed; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; visibility: hidden; }
+.traveller, .blade { left: 0; top: 0; }
+.bladeShape {
+  position: absolute;
+  width: 22px;
+  height: 10px;
+  background: #68794b;
+  clip-path: polygon(0 60%, 18% 55%, 32% 36%, 55% 25%, 78% 28%, 100% 48%, 93% 54%, 72% 46%, 54% 50%, 36% 66%, 18% 73%, 0 77%);
+}
+.figure[data-active='true'] .stage { visibility: visible; }
+.figure[data-active='true'] .bird { visibility: hidden; }
+
+@keyframes perchIdle {
+  0%, 24%, 61%, 100% { transform: none; background-position-x: 0; }
+  18% { transform: translateX(2px); background-position-x: 0; }
+  20% { transform: translateX(2px); background-position-x: -96px; }
+  22% { transform: translateX(1px); background-position-x: 0; }
+  59% { background-position-x: -96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird::before { animation: none; }
+}
+
+
+.patch {
+  position: absolute;
+  width: 86px;
+  height: 31px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.patch[data-foraging='true'] { visibility: visible; }
+.ground {
+  position: absolute;
+  left: 14px;
+  top: 22px;
+  width: 70px;
+  height: 6px;
+  background: linear-gradient(#ae9a75 0 35%, #96805c 35% 75%, transparent 75%);
+  clip-path: polygon(0 36%, 10% 12%, 26% 12%, 26% 0, 72% 0, 72% 20%, 90% 20%, 100% 38%, 96% 78%, 9% 78%);
+}
+.blades {
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 28px;
+  height: 15px;
+  background: linear-gradient(28deg, #5f7548 20%, #9aa26c 77%);
+  clip-path: polygon(0 39%, 18% 39%, 40% 62%, 34% 30%, 25% 0, 42% 18%, 52% 52%, 55% 75%, 64% 49%, 80% 28%, 100% 25%, 86% 44%, 78% 70%, 73% 92%, 46% 100%, 32% 82%, 18% 76%);
+}
+.landing { position: absolute; left: 77px; top: 22px; width: 1px; height: 1px; }
+.sourceBlade { left: 13px; top: 11px; transform: rotate(-25deg); }
+.patch[data-picked='true'] .sourceBlade { visibility: hidden; }
+.nearbyPatch { left: 119px; top: 10px; transform: scaleX(-1); }
+
+.nestLine {
+  position: absolute;
+  inset: auto 0 auto;
+  margin-top: .12rem;
+  font: .7rem/1.25 var(--mono);
+  color: var(--muted);
+  text-align: center;
+}
+.figure { position: relative; }

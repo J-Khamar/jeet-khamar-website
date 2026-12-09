@@ -1,0 +1,22 @@
+.note { display: inline-block; }
+.panel {
+  position: absolute;
+  z-index: 4;
+  bottom: 100%;
+  left: 50%;
+  width: min(260px, calc(100vw - 48px));
+  padding-bottom: .4rem;
+  transform: translateX(-50%);
+}
+.card {
+  display: block;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 5px 18px #37362d14;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
