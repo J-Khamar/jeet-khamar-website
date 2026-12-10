@@ -30,7 +30,7 @@ export default function Home() {
     <>
       <Head>
         <title>Jeet Khamar</title>
-        <meta name="description" content="Jeet Khamar - Building Rocket to automate software engineering" />
+        <meta name="description" content="Jeet Khamar designs agent harnesses for research and software development." />
       </Head>
       <div className={`site-shell ${styles.homeShell}`}>
         <SiteHeader />
@@ -39,7 +39,7 @@ export default function Home() {
             <section className={styles.hero} aria-labelledby="name">
               <h1 id="name" className={styles.name}>Jeet Khamar</h1>
               <p className={styles.intro}>
-                I'm building <a href="https://www.rocket.new/" target="_blank" rel="noopener noreferrer">Rocket</a> to automate <a href="https://en.wikipedia.org/wiki/Vibe_coding" target="_blank" rel="noopener noreferrer">software engineering</a>. I spend most of my time designing constrained in-flow agents and solving context engineering problems.
+                I design agent harnesses for research and software development. My work focuses on context engineering, token economics, and scaling multi-agent systems for long, open-ended tasks.
               </p>
             </section>
             <section className={styles.writing} aria-labelledby="writing">
@@ -67,7 +67,7 @@ export default function Home() {
                 Originally from Nairobi, Kenya, I moved to India for my undergraduate studies in Computer Science and Math, where I developed a deep interest in machine learning algorithms and statistical methods.
               </p>
               <p className={styles.bio}>
-                In the <a href="https://www.dhiwise.com/" target="_blank" rel="noopener noreferrer">past</a>, I have built production-grade machine learning pipelines, worked on similarity search problems, and fine-tuned large language models for domain-specific applications.
+                At Rocket, I worked on research systems for enterprise-grade customers. Before that, at DhiWise, I helped teams turn ideas into software requirements.
               </p>
             </div>
             <Weaverbird foragePatch={grassPatch} />
