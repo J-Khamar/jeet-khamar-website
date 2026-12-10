@@ -13,7 +13,7 @@
   padding: .85rem 1rem;
   border: 1px solid var(--line);
   border-radius: 5px;
-  box-shadow: 0 5px 18px #37362d14;
+  box-shadow: 0 5px 18px var(--popover-shadow);
   background: var(--paper);
   color: var(--ink);
   text-align: left;

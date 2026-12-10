@@ -4,7 +4,7 @@
   display: grid;
   justify-items: center;
   width: 100%;
-  background: radial-gradient(ellipse at 50% 42%, #e6ecdf, transparent 72%);
+  background: radial-gradient(ellipse at 50% 42%, var(--bird-halo), transparent 72%);
 }
 .scene { display: block; position: relative; width: 176px; height: 124px; }
 .bird, .bird::before, .traveller {
@@ -20,7 +20,7 @@
 .bird::before {
   content: '';
   inset: 0;
-  animation: perchIdle 8s step-end infinite;
+  animation: perchBlink 8s step-end infinite, perchNudge 8s step-end infinite;
 }
 .perch {
   position: absolute;
@@ -79,18 +79,66 @@
 .figure[data-active='true'] .stage { visibility: visible; }
 .figure[data-active='true'] .bird { visibility: hidden; }
 
-@keyframes perchIdle {
-  0%, 24%, 61%, 100% { transform: none; background-position-x: 0; }
-  18% { transform: translateX(2px); background-position-x: 0; }
-  20% { transform: translateX(2px); background-position-x: -96px; }
-  22% { transform: translateX(1px); background-position-x: 0; }
-  59% { background-position-x: -96px; }
+/* The same pixel cap follows each pose, including the mirrored flight frames. */
+.bird::after, .traveller::after {
+  content: '';
+  position: absolute;
+  left: 48px;
+  top: var(--hat-y, 2px);
+  width: 36px;
+  height: 24px;
+  background: url('/weaverbird-hat.png') 0 0 / 36px 24px no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.bird::after { animation: perchNudge 8s step-end infinite; }
+.traveller[data-pose='2'] { --hat-y: 12px; }
+.traveller:is([data-pose='3'], [data-pose='4'], [data-pose='5']) { --hat-y: 4px; }
+.traveller[data-pose='6'] { --hat-y: 18px; }
+
+@keyframes perchBlink {
+  0%, 22%, 61%, 100% { background-position-x: 0; }
+  20%, 59% { background-position-x: -96px; }
+}
+@keyframes perchNudge {
+  0%, 24%, 100% { transform: none; }
+  18% { transform: translateX(2px); }
+  22% { transform: translateX(1px); }
+}
+
+.flurry {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: light-dark(transparent, #c6d9ce);
+}
+.flurry span {
+  position: absolute;
+  top: var(--snow-y);
+  left: var(--snow-x);
+  width: 1px;
+  height: 1px;
+  background: currentColor;
+  opacity: .28;
+  animation: driftSnow var(--snow-time) linear var(--snow-delay) infinite;
+}
+.flurry span:nth-child(1) { --snow-x: 9%; --snow-y: 8%; --snow-time: 16s; --snow-delay: -4s; }
+.flurry span:nth-child(2) { --snow-x: 27%; --snow-y: 24%; --snow-time: 19s; --snow-delay: -11s; }
+.flurry span:nth-child(3) { --snow-x: 56%; --snow-y: 4%; --snow-time: 14s; --snow-delay: -7s; }
+.flurry span:nth-child(4) { --snow-x: 75%; --snow-y: 17%; --snow-time: 20s; --snow-delay: -2s; }
+.flurry span:nth-child(5) { --snow-x: 91%; --snow-y: 27%; --snow-time: 18s; --snow-delay: -13s; }
+.flurry span:nth-child(2n) { width: 2px; height: 2px; opacity: .19; }
+
+@keyframes driftSnow {
+  0% { transform: translate(0, -12px); opacity: 0; }
+  25%, 68% { opacity: .27; }
+  100% { transform: translate(9px, 88px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bird::before { animation: none; }
+  .bird::before, .bird::after, .flurry span { animation: none; }
 }
-
 
 .patch {
   position: absolute;
@@ -123,12 +171,4 @@
 .patch[data-picked='true'] .sourceBlade { visibility: hidden; }
 .nearbyPatch { left: 119px; top: 10px; transform: scaleX(-1); }
 
-.nestLine {
-  position: absolute;
-  inset: auto 0 auto;
-  margin-top: .12rem;
-  font: .7rem/1.25 var(--mono);
-  color: var(--muted);
-  text-align: center;
-}
 .figure { position: relative; }

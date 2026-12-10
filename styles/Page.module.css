@@ -7,12 +7,17 @@
   margin: 0 0 1rem;
   font: 400 clamp(2.15rem, 6vw, 4.1rem)/1.08 var(--display);
   text-wrap: balance;
+  letter-spacing: -.025em;
 }
 
 .description { color: var(--muted); max-width: 55ch; font-size: 1.08rem; margin: 0 0 2.5rem; }
 .content { display: grid; gap: 2.25rem; }
-.archiveTitle, .date, .compactDate { font: .76rem/1.5 var(--mono); color: var(--muted); }
-.archiveTitle { margin: 0 0 .55rem; }
+.date, .compactDate { font: .76rem/1.5 var(--mono); color: var(--muted); }
+.archiveTitle {
+  margin: 0 0 .45rem;
+  color: var(--accent);
+  font: 700 1.45rem/1.05 var(--pixel-label);
+}
 .date { margin: 0; }
 
 .post, .compactList { border-top: 1px solid var(--line); }
@@ -34,7 +39,12 @@
 
 .articleContent { margin-top: 2.25rem; max-width: 64ch; font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
 .articleContent p { margin: 0 0 1.3em; }
-.sectionTitle { font-size: 1.3rem; line-height: 1.3; margin: 1.8em 0 .55em; }
+.sectionTitle {
+  margin: 1.5em 0 .48em;
+  font: 400 clamp(1.35rem, 3vw, 1.65rem)/1.23 var(--display);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
 .articleContent .sectionTitle:first-child { margin-top: 0; }
 .link { font-weight: 550; }
 .quote { font-style: italic; }

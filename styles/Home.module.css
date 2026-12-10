@@ -1,14 +1,25 @@
+@font-face {
+  font-family: "Mondwest";
+  src: url('https://pangrampangram.com/cdn/shop/files/PPMondwest-Regular.woff?v=7568021129578465612') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.75rem); }
 
 .name {
   margin: 0 0 .95rem;
-  font: 400 clamp(2.8rem, 8vw, 5rem)/1.04 var(--display);
-  letter-spacing: -.052em;
+  font: 400 clamp(2.8rem, 8vw, 5rem)/1.04 "Mondwest", var(--display);
+  letter-spacing: -.025em;
 }
 
 .intro { max-width: 48ch; margin: 0; font-size: clamp(1.08rem, 2vw, 1.25rem); line-height: 1.5; }
 
-.writing h2, .about h2 { margin: 0 0 .75rem; font: 400 1.8rem/1.15 var(--display); }
+.writing h2, .about h2 {
+  margin: 0 0 .65rem;
+  font: 700 1.8rem/1.05 var(--pixel-label);
+}
 .writing { position: relative; }
 .foragePatch { display: none; }
 .writing ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -76,7 +87,6 @@
   .name { font-size: clamp(3.3rem, 6vw, 4.65rem); }
   .intro { font-size: 1.1rem; }
   .about .bio { font-size: .94rem; }
-  .about h2 { font-size: 1.55rem; }
 }
 
 @media (min-width: 761px) and (max-height: 680px) {

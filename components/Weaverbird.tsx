@@ -211,7 +211,11 @@ export default function Weaverbird({ foragePatch }: { foragePatch: RefObject<HTM
       }
 
       actor!.style.transform = `translate(${Math.round(point.x) - 48}px, ${Math.round(point.y) - 90}px) scaleX(${direction})`;
-      actor!.style.backgroundPositionX = `${-96 * currentPose}px`;
+      const frameId = String(currentPose);
+      if (actor!.dataset.pose !== frameId) {
+        actor!.dataset.pose = frameId;
+        actor!.style.backgroundPositionX = `${-96 * currentPose}px`;
+      }
       prop!.style.transform = `translate(${Math.round(bladePoint.x) - 11}px, ${Math.round(bladePoint.y) - 5}px) rotate(${bladeAngle}deg)`;
       prop!.style.opacity = showBlade ? '1' : '0';
 
@@ -226,6 +230,9 @@ export default function Weaverbird({ foragePatch }: { foragePatch: RefObject<HTM
     <figure className={styles.figure} data-active={active}>
       <span className={styles.habitat} aria-hidden="true">
         <span className={styles.scene}>
+          <span className={styles.flurry}>
+            <span /><span /><span /><span /><span />
+          </span>
           <span className={styles.perch} />
           <GrassPatch patchRef={nearbyPatch} className={styles.nearbyPatch} />
           <span className={styles.nest} data-filled={filled} ref={nest}>
@@ -240,7 +247,6 @@ export default function Weaverbird({ foragePatch }: { foragePatch: RefObject<HTM
         </button>
         <BirdNote className={styles.action} />
       </figcaption>
-      {filled === nestCapacity && <span className={styles.nestLine} aria-hidden="true">I live here now.</span>}
       <span className="visually-hidden" role="status">
         {trips > 0 && (trips <= nestCapacity
           ? `The weaverbird added a blade of grass. ${filled} of ${nestCapacity} in the nest.`
