@@ -20,7 +20,10 @@ export default function WhatComesAfterCode() {
         <main className={styles.main}>
           <article>
             <h1 className={styles.pageTitle}>What Comes After Code</h1>
-            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · September 27, 2025 • 4 min read</p>
+            <p className={`${styles.date} ${styles.byline}`}>
+              <Link href="/">Jeet Khamar</Link>
+              <span>September 27, 2025 · <span className={styles.readTime}>4 min read</span></span>
+            </p>
             
             <div className={styles.articleContent}>
               <p>

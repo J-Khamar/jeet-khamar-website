@@ -6,6 +6,7 @@ export default function BirdNote({ className }: { className: string }) {
   const [preview, setPreview] = useState(false);
   const wrapper = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLSpanElement>(null);
   const panelId = useId();
   const visible = open || preview;
 
@@ -30,6 +31,12 @@ export default function BirdNote({ className }: { className: string }) {
       document.removeEventListener('keydown', dismissWithKey);
     };
   }, [visible]);
+
+  useEffect(() => {
+    if (open && window.matchMedia('(pointer: coarse)').matches) {
+      panel.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [open]);
 
   return (
     <span
@@ -57,7 +64,7 @@ export default function BirdNote({ className }: { className: string }) {
       >
         Why this bird?
       </button>
-      <span id={panelId} className={styles.panel} hidden={!visible}>
+      <span ref={panel} id={panelId} className={styles.panel} hidden={!visible}>
         <span className={styles.card}>
           This is a Speke’s weaver, common around Nairobi, where I’m from. The males weave hanging nests out of grass, sometimes several in a season. One found his way onto my site and got straight to work. He’s still building.
         </span>

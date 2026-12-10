@@ -13,7 +13,7 @@ export default function NotFound() {
         <p className={styles.archiveTitle}>404</p>
         <h1 className={styles.pageTitle}>Nothing to see here.</h1>
         <p className={styles.description}>The page may have moved. The homepage is still where I left it.</p>
-        <Link href="/">← Back to home</Link>
+        <Link href="/" className={styles.returnLink}>← Back to home</Link>
       </main>
       <SiteFooter />
     </div>

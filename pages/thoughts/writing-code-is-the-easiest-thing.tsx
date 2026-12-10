@@ -20,7 +20,10 @@ export default function WritingCodeIsTheEasiestThing() {
         <main className={styles.main}>
           <article>
             <h1 className={styles.pageTitle}>Writing Code Is the Easiest Thing an Agent Can Do</h1>
-            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · May 4, 2026 • 8 min read</p>
+            <p className={`${styles.date} ${styles.byline}`}>
+              <Link href="/">Jeet Khamar</Link>
+              <span>May 4, 2026 · <span className={styles.readTime}>8 min read</span></span>
+            </p>
             
             <div className={styles.articleContent}>
               <p>

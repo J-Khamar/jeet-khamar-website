@@ -20,7 +20,10 @@ export default function TwoYearsOfLearning() {
         <main className={styles.main}>
           <article>
             <h1 className={styles.pageTitle}>Two Years of Learning in Two Minutes</h1>
-            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · March 8, 2026 • 6 min read</p>
+            <p className={`${styles.date} ${styles.byline}`}>
+              <Link href="/">Jeet Khamar</Link>
+              <span>March 8, 2026 · <span className={styles.readTime}>6 min read</span></span>
+            </p>
             
             <div className={styles.articleContent}>
               <p>

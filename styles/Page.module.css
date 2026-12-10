@@ -18,7 +18,10 @@
   color: var(--accent);
   font: 700 1.45rem/1.05 var(--pixel-label);
 }
+.archiveHeading { display: flex; align-items: flex-end; }
 .date { margin: 0; }
+.byline { display: flex; flex-wrap: wrap; gap: .15rem .65rem; }
+.readTime { white-space: nowrap; }
 
 .post, .compactList { border-top: 1px solid var(--line); }
 .thoughtLink, .compactLink {
@@ -56,7 +59,7 @@
 
 .compactTitle { font-weight: 600; }
 .articleEnd { display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-width: 64ch; border-top: 1px solid var(--line); margin-top: 2rem; padding-top: .75rem; }
-.articleEnd a { display: inline-flex; align-items: center; min-height: 44px; }
+.articleEnd a, .returnLink { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .main { padding-top: 1.6rem; }

@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: 'Geist';
-  src: url('/fonts/geist.ttf') format('truetype');
+  src: url('/fonts/geist.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -72,6 +72,7 @@ button { font: inherit; }
 
 .site-mark:hover { color: var(--accent); }
 .site-header-actions { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.4rem); }
+.site-header-home .site-header-actions { margin-inline-start: auto; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.65rem, 4vw, 2rem); }
 .site-header nav a {
   display: inline-flex;
@@ -87,17 +88,27 @@ button { font: inherit; }
 .theme-toggle {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  position: relative;
+  width: 44px;
+  height: 44px;
   flex: none;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 50%;
   padding: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
 }
-.theme-toggle:hover { color: var(--accent); background: var(--bird-halo); }
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .theme-toggle:hover { color: var(--accent); background: var(--bird-halo); }
+}
 .theme-icon { display: block; width: 13px; height: 13px; border-radius: 50%; }
 .theme-icon-moon { box-shadow: inset 4px -2px currentColor; transform: translate(1px, -1px); }
 .theme-icon-sun { position: relative; width: 8px; height: 8px; border: 1px solid currentColor; }
@@ -114,7 +125,14 @@ button { font: inherit; }
 @media (max-width: 480px) {
   .site-shell { width: calc(100% - 36px); }
   .site-header { min-height: 64px; gap: .45rem; }
-  .site-header-actions { gap: .35rem; }
+  .site-header-actions { gap: .25rem; }
+  .site-mark { white-space: nowrap; font-size: .84rem; }
+  .site-header nav { gap: 0 .6rem; }
+  .site-header nav a { font-size: .84rem; }
+}
+
+@media (max-width: 600px), (pointer: coarse) and (max-height: 520px) {
+  .site-header-home .site-header-actions { width: 100%; justify-content: space-between; }
 }
 
 

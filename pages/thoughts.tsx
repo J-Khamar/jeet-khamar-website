@@ -39,8 +39,10 @@ export default function Thoughts() {
             
             {/* Archive - Compact List for Older Posts */}
             <section>
-              <h2 className={styles.archiveTitle}>Archive</h2>
-              <BirdCameo scene="thoughts" />
+              <div className={styles.archiveHeading}>
+                <h2 className={styles.archiveTitle}>Archive</h2>
+                <BirdCameo scene="thoughts" />
+              </div>
               <div className={styles.compactList}>
                 <Link href="/thoughts/two-years-of-learning" className={styles.compactLink}>
                   <div className={styles.compactPost}>

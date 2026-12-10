@@ -4,10 +4,11 @@ import { useRouter } from 'next/router';
 
 export default function SiteHeader() {
   const { pathname } = useRouter();
+  const isHome = pathname === '/';
 
   return (
-    <header className="site-header">
-      <Link href="/" className="site-mark" aria-current={pathname === '/' ? 'page' : undefined}>Jeet Khamar</Link>
+    <header className={isHome ? 'site-header site-header-home' : 'site-header'}>
+      {!isHome && <Link href="/" className="site-mark">Jeet Khamar</Link>}
       <div className="site-header-actions">
         <nav aria-label="Main navigation">
           <Link href="/thoughts" aria-current={pathname === '/thoughts' ? 'page' : pathname.startsWith('/thoughts/') ? 'location' : undefined}>Thoughts</Link>

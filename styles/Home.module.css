@@ -44,7 +44,7 @@
 
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 186px;
+  grid-template-columns: minmax(0, 1fr) 218px;
   align-items: center;
   gap: clamp(1.5rem, 7vw, 5rem);
   padding: clamp(2.5rem, 6vw, 3.75rem) 0 2.5rem;
@@ -53,7 +53,10 @@
 .bio + .bio { margin-top: .8rem; }
 
 @media (max-width: 600px) {
+  .hero { padding: 2rem 0 1.75rem; }
+  .name { margin-bottom: .7rem; }
   .about { grid-template-columns: 1fr; }
+  .intro { text-wrap: pretty; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { padding-block: 1.75rem 2rem; }
@@ -62,8 +65,8 @@
 
 .entryTitle { text-wrap: pretty; }
 
-@media (max-width: 600px) {
-  .intro { text-wrap: balance; }
+@media (min-width: 601px) and (max-width: 760px) {
+  .about { gap: 1.25rem; }
 }
 
 @media (min-width: 761px) {

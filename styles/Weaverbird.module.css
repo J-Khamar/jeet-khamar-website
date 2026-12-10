@@ -65,7 +65,19 @@
   cursor: pointer;
 }
 .action[aria-disabled='true'] { cursor: default; }
-.caption { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .15rem .62rem; }
+.caption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .15rem .62rem;
+}
+
+@media (pointer: coarse) {
+  .action { min-height: 44px; }
+  .caption { display: grid; grid-template-columns: 1fr 1fr; column-gap: .25rem; }
+}
 
 .stage { position: fixed; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; visibility: hidden; }
 .traveller, .blade { left: 0; top: 0; }

@@ -20,7 +20,10 @@ export default function StayingUnstuck() {
         <main className={styles.main}>
           <article>
             <h1 className={styles.pageTitle}>Staying Unstuck at a Startup</h1>
-            <p className={styles.date}><Link href="/">Jeet Khamar</Link> · March 14, 2026 • 8 min read</p>
+            <p className={`${styles.date} ${styles.byline}`}>
+              <Link href="/">Jeet Khamar</Link>
+              <span>March 14, 2026 · <span className={styles.readTime}>8 min read</span></span>
+            </p>
             
             <div className={styles.articleContent}>
               <p>
